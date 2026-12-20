@@ -2,7 +2,7 @@
 
 This experimental fork starts at the original [Voyager v1.8.0](https://github.com/thedevdojo/voyager/tree/v1.8.0). The installation instructions below refer to upstream.
 
-Use PHP 8.4 or later in the PHP 8 series and Laravel 13. Add this repository as a Composer VCS repository, require `alex621/voyager:dev-laravel-13`, and commit your application's lockfile. Exclude `intervention/image` from Laravel auto-discovery in the application's `extra.laravel.dont-discover` array to avoid a service binding conflict. Voyager uses the v2 image manager directly.
+Use PHP 8.4 or later in the PHP 8 series and Laravel 13. Add this repository as a Composer VCS repository, require `tcg/voyager:dev-laravel-13`, and commit your application's lockfile. Exclude `intervention/image` from Laravel auto-discovery in the application's `extra.laravel.dont-discover` array to avoid a service binding conflict. Voyager uses the v2 image manager directly.
 
 Run `composer install` and `php vendor/bin/phpunit --no-coverage --display-skipped` to check the package. Treat database editing as unsupported. Upload names are limited to the extensions in `src/Support/UploadName.php`. Review MIME rules and serve uploads from non-executable storage. This branch has not undergone a security review.
 
