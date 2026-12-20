@@ -53,6 +53,10 @@ class TestCase extends OrchestraTestCase
 
     public function tearDown(): void
     {
+        if (! $this->app) {
+            return;
+        }
+
         // Restore default exception handler
         $this->app->forgetInstance(ExceptionHandler::class);
 

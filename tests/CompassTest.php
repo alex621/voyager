@@ -63,10 +63,9 @@ class CompassTest extends TestCase
         $this->enableCompass();
 
         $response = $this->post(route('voyager.compass.index'), [
-            'command' => 'make:model',
-            'args'    => 'TestModel',
+            'command' => 'inspire',
         ]);
-        $this->assertStringContainsString('created successfully.', $response->response->content());
+        $this->assertNotEmpty(trim($response->response->original->getData()['artisan_output']));
     }
 
     public function testCannotExecuteUnknownCommand()

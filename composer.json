@@ -1,5 +1,5 @@
 {
-  "name": "tcg/voyager",
+  "name": "alex621/voyager",
   "description": "A Laravel Admin Package for The Control Group to make your life easier and steer your project in the right direction",
   "keywords": [
     "laravel",
@@ -19,21 +19,20 @@
     }
   ],
   "require": {
-    "php": "^8.2|^8.3",
-    "illuminate/support": "11.*",
+    "php": "^8.4",
+    "illuminate/support": "^13.0",
     "intervention/image": "^2.7",
-    "laravel/ui": ">=1.0",
-    "arrilot/laravel-widgets": "^3.7",
-    "league/flysystem": "~1.1|~2.0|~3.0",
+    "laravel/ui": "^4.6",
+    "arrilot/laravel-widgets": "^3.15",
+    "league/flysystem": "^3.0",
     "ext-json": "*"
   },
   "require-dev": {
-    "phpunit/phpcov": ">=6.0",
-    "phpunit/phpunit": ">=8.0",
-    "laravel/framework": "~8.0|~9.0|~10.0|~11.0",
-    "orchestra/testbench": ">=6.0",
-    "laravel/browser-kit-testing": ">=6.1.0",
-    "orchestra/testbench-browser-kit": ">=4.0"
+    "phpunit/phpunit": "^12.5",
+    "laravel/framework": "^13.0",
+    "orchestra/testbench": "^11.0",
+    "laravel/browser-kit-testing": "^7.2",
+    "orchestra/testbench-browser-kit": "^11.0"
   },
   "autoload": {
     "psr-4": {

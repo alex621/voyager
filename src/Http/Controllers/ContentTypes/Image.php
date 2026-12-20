@@ -2,10 +2,11 @@
 
 namespace TCG\Voyager\Http\Controllers\ContentTypes;
 
+use TCG\Voyager\Support\UploadName;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\Constraint;
-use Intervention\Image\Facades\Image as InterventionImage;
+use Intervention\Image\ImageManagerStatic as InterventionImage;
 
 class Image extends BaseType
 {
@@ -14,6 +15,7 @@ class Image extends BaseType
         if ($this->request->hasFile($this->row->field)) {
             $file = $this->request->file($this->row->field);
 
+            UploadName::validate($file, true);
             $path = $this->slug.DIRECTORY_SEPARATOR.date('FY').DIRECTORY_SEPARATOR;
 
             $filename = $this->generateFileName($file, $path);

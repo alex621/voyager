@@ -2,10 +2,11 @@
 
 namespace TCG\Voyager\Http\Controllers\ContentTypes;
 
+use TCG\Voyager\Support\UploadName;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\Constraint;
-use Intervention\Image\Facades\Image as InterventionImage;
+use Intervention\Image\ImageManagerStatic as InterventionImage;
 
 class MultipleImage extends BaseType
 {
@@ -26,6 +27,7 @@ class MultipleImage extends BaseType
                 continue;
             }
 
+            UploadName::validate($file, true);
             $image = InterventionImage::make($file)->orientate();
 
             $resize_width = null;

@@ -25,8 +25,7 @@ class AssetsTest extends TestCase
 
     public static function urlProvider()
     {
-        return [
-            [
+        return array_chunk([
                 '../dummy_content/pages/page1.jpg',
                 '..../dummy_content/pages/page1.jpg',
                 'images/../../dummy_content/pages/page1.jpg',
@@ -35,13 +34,10 @@ class AssetsTest extends TestCase
                 '....\dummy_content/pages/page1.jpg',
                 'images/..\..\dummy_content/pages/page1.jpg',
                 'images/....\\....\\dummy_content/pages/page1.jpg',
-            ],
-        ];
+        ], 1);
     }
 
-    /**
-     * @dataProvider  urlProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('urlProvider')]
     public function testCannotOpenFileOutsideAssets($url)
     {
         $response = $this->call('GET', route('voyager.dashboard').$this->prefix.$url);

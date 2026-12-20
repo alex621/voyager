@@ -2,7 +2,6 @@
 
 namespace TCG\Voyager\Tests;
 
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
@@ -328,9 +327,8 @@ class FormfieldsTest extends TestCase
     public function testFormfieldFile()
     {
         $this->createBreadForFormfield('text', 'file');
-        $file = UploadedFile::fake()->create('test.txt', 1);
         $this->visitRoute('voyager.categories.create')
-        ->attach([$file->getPathName()], 'file[]')
+        ->attach([__DIR__.'/fixtures/test.txt'], 'file[]')
         ->press(__('voyager::generic.save'))
         ->seeRouteIs('voyager.categories.index')
         ->visitRoute('voyager.categories.create')
@@ -346,9 +344,8 @@ class FormfieldsTest extends TestCase
         $this->createBreadForFormfield('text', 'file', json_encode([
             'preserveFileUploadName' => true,
         ]));
-        $file = UploadedFile::fake()->create('test.txt', 1);
         $this->visitRoute('voyager.categories.create')
-        ->attach([$file->getPathName()], 'file[]')
+        ->attach([__DIR__.'/fixtures/test.txt'], 'file[]')
         ->press(__('voyager::generic.save'))
         ->seeRouteIs('voyager.categories.index')
         ->visitRoute('voyager.categories.create')

@@ -2,6 +2,7 @@
 
 namespace TCG\Voyager\Http\Controllers\ContentTypes;
 
+use TCG\Voyager\Support\UploadName;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -23,6 +24,7 @@ class File extends BaseType
         $path = $this->generatePath();
 
         foreach ($files as $file) {
+            UploadName::validate($file);
             $filename = $this->generateFileName($file, $path);
             $file->storeAs(
                 $path,

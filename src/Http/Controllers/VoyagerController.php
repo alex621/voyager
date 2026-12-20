@@ -2,13 +2,14 @@
 
 namespace TCG\Voyager\Http\Controllers;
 
+use TCG\Voyager\Support\UploadName;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\Constraint;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\ImageManagerStatic as Image;
 use TCG\Voyager\Facades\Voyager;
 
 class VoyagerController extends Controller
@@ -39,6 +40,7 @@ class VoyagerController extends Controller
             abort(403);
         }
 
+        UploadName::validate($file, true);
         $path = $slug.'/'.date('FY').'/';
 
         $filename = basename($file->getClientOriginalName(), '.'.$file->getClientOriginalExtension());
